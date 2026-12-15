@@ -2,32 +2,46 @@
 
 **An Immersive Virtual Supermarket and Smart Shopping Experience**
 
-Shop in first person across six displays with 36 varieties and three units each. Set your spending limit, choose a duration and get to checkout before the clock runs out.
+Shop for 36 products across produce, dairy and groceries in this first-person Unity game. Choose a budget of ₹1,000–₹3,000, fill your trolley and check out before time runs out.
 
-**Team** — Sameeksha Reddy, Rithika Reddy, Abhijeeth Reddy, Hari Reddy and Samiksha
+## Run in Unity
 
-## Run the project
+1. Select **Code → Download ZIP** on GitHub and extract the ZIP.
+2. In Unity Hub, select **Add project from disk**. Choose the folder containing `Assets`, `Packages` and `ProjectSettings`.
+3. Open it with **Unity 6000.6.4f1** and wait for the packages to finish loading.
+4. Open `Assets/_Project/scenes/SupermarketMain.unity` and press **Play**. Choose a budget and timer, then click **Start shopping**.
 
-1. Run `git clone https://github.com/sameeksha-reddy4/SHOPORA.git` or use **Code → Download ZIP** and extract it. In Unity Hub, add the folder containing `Assets`, `Packages` and `ProjectSettings`.
-2. Open it with **Unity 6000.6.4f1**. Allow Package Manager to restore dependencies, including Universal Render Pipeline 17.6.0 and Input System 1.20.1.
-3. Open [SupermarketMain](Assets/_Project/scenes/SupermarketMain.unity), press **Play** and click the Game view. Use a 16:9 view at 1280 × 720 or larger for the demo.
-4. For a desktop build, install the matching build support module in Hub. In **File → Build Profiles → Scene List**, confirm SupermarketMain is enabled at index 0, including any profile override. Select the desktop target and choose **Build And Run**.
+The full stock and trolley appear in Play Mode. No extra scene setup is needed.
+
+## Controls
 
 | Input | Action |
 | --- | --- |
-| W A S D | Walk |
+| WASD | Walk |
 | Mouse or arrow keys | Look around |
-| E | Buy the prompted product or finalize the bill at checkout |
-| Esc / left click | Esc toggles mouse capture. Click inside Game to resume looking |
-| Tab | Open the cart or resume shopping. The timer keeps running |
-| Backspace | Return the most recent item |
-| Return button | Refund the selected item to its exact shelf position |
+| E | Pick up the highlighted product or check out at the counter |
+| Tab | Open or close the cart. Click **Return** to refund an item |
+| Backspace | Return the last item |
+| Esc / left click | Release the mouse / resume looking |
 
-## Your trip
+## How to score
 
-Pick ₹1,000–₹3,000 with the slider and ₹1 buttons. Choose 60, 90, 120, 180 or 300 seconds. The clock starts when you click **Start shopping**. Aim at an item until the marker turns green and press E. You can spend the exact budget. Any excess leaves the cart and shelf unchanged.
+Your score is the percentage of your budget spent. Purchases over budget are blocked. The timer keeps running while the cart is open.
 
-At the counter, keep aiming until the E prompt appears and check out with at least one item. Score equals **100 × spent / chosen budget**. If time expires, your basket locks for half credit. For example, ₹1,200 spent on a ₹2,000 trip earns 60% at checkout or 30% on timeout. Scroll through the receipt and click **New trip** to restock.
+**Press E at the checkout counter before time runs out**, even if you’ve spent your entire budget. Spending ₹2,000 out of ₹2,000 earns 100% at checkout or 50% if the timer expires first. Click **New trip** to play again.
+
+[Project report and recreation guide](docs/REPORT.md) · [Demo and test checklist](docs/DEMO.md) · [Explainer outline](docs/EXPLAINER.md)
+
+**Team** — Sameeksha Reddy, Rithika Reddy, Abhijeeth Reddy, Hari Reddy and Samiksha
+
+<details>
+<summary>Technical details, product prices and desktop build instructions</summary>
+
+## Setup and desktop build
+
+The project uses Universal Render Pipeline 17.6.0 and Input System 1.20.1. Unity restores both from the included package files. Timer options are 60, 90, 120, 180 and 300 seconds.
+
+To build a desktop app, install the target platform’s build support in Unity Hub. In **File → Build Profiles → Scene List**, make sure SupermarketMain is enabled at index 0. Select the desktop target and choose **Build And Run**.
 
 ## Project map
 
@@ -72,8 +86,4 @@ The four root-level 3D TextMeshPro signs use centered alignment, font size 6, un
 
 CheckoutCounter sits at (−9.5, 0.99, 2) with a Box Collider, Mat_Tan and **Is Checkout Counter** enabled. Aim at the counter body below its sign. The six shelves use Mat_Shelf and the floor uses Mat_Floor.
 
-See the [timed demo, verification checklist, report and presentation outlines](docs/DEMO.md).
-
-
-[Project report and reproduction guide](docs/REPORT.md) · [Explainer plan](docs/EXPLAINER.md)
-
+</details>
