@@ -32,7 +32,7 @@ Your score is the percentage of your budget spent. Purchases over budget are blo
 
 [Project report and recreation guide](docs/REPORT.md) · [Demo and test checklist](docs/DEMO.md) · [Explainer outline](docs/EXPLAINER.md)
 
-**Team** — Sameeksha Reddy, Rithika Reddy, Abhijeeth Reddy, Hari Reddy and Samiksha
+**Team** — Sameeksha Reddy Se24ucse030, Rithika Reddy Se24ucse006, Abhijeeth Reddy Se24ucse037, Hari Reddy Se24ucse008 and Samiksha Se24ucse019.
 
 <details>
 <summary>Technical details, product prices and desktop build instructions</summary>
