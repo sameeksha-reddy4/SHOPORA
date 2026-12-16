@@ -1,80 +1,232 @@
 # SHOPORA
 
-**An Immersive Virtual Supermarket and Smart Shopping Experience**
+### An Immersive Virtual Supermarket and Smart Shopping Experience
 
-Shop for 36 products across produce, dairy and groceries in this first-person Unity game. Choose a budget of ₹1,000–₹3,000, fill your trolley and check out before time runs out.
+SHOPORA is a 3D first-person supermarket simulation developed using Unity and C# as part of our academic project at Mahindra University.
 
-## Run in Unity
+We developed this project to simulate a real-life shopping experience where users can explore a supermarket, select products, manage their expenses and complete checkout within a chosen budget and time limit.
 
-1. Select **Code → Download ZIP** on GitHub and extract the ZIP.
-2. In Unity Hub, select **Add project from disk**. Choose the folder containing `Assets`, `Packages` and `ProjectSettings`.
-3. Open it with **Unity 6000.6.4f1** and wait for the packages to finish loading.
-4. Open `Assets/_Project/scenes/SupermarketMain.unity` and press **Play**. Choose a budget and timer, then click **Start shopping**.
+## Project Features
 
-The full stock and trolley appear in Play Mode. No extra scene setup is needed.
+- First-person movement and camera controls
+- 36 different products with 108 individual stock items
+- Three shopping sections – Fruits & Vegetables, Dairy and Groceries
+- Adjustable shopping budget from ₹1,000 to ₹3,000
+- Selectable countdown timer
+- Interactive product selection
+- Shopping trolley with animated product collection
+- Add and remove products from the cart
+- Real-time budget and expenditure tracking
+- Automatic prevention of over-budget purchases
+- Checkout counter with an itemized bill and final score
 
-## Controls
+## Software and Tools Used
 
-| Input | Action |
-| --- | --- |
-| WASD | Walk |
-| Mouse or arrow keys | Look around |
-| E | Pick up the highlighted product or check out at the counter |
-| Tab | Open or close the cart. Click **Return** to refund an item |
-| Backspace | Return the last item |
-| Esc / left click | Release the mouse / resume looking |
+| Software / Technology | Purpose |
+|---|---|
+| Unity 6.6 (6000.6.4f1) | Game development |
+| C# | Gameplay programming |
+| Universal Render Pipeline (URP) | 3D rendering and materials |
+| Unity Input System | Keyboard and mouse controls |
+| TextMeshPro | Section names and product labels |
+| GitHub | Version control and project sharing |
 
-## How to score
+## How to Download and Run the Project
 
-Your score is the percentage of your budget spent. Purchases over budget are blocked. The timer keeps running while the cart is open.
+### Step 1 – Install Unity
 
-**Press E at the checkout counter before time runs out**, even if you’ve spent your entire budget. Spending ₹2,000 out of ₹2,000 earns 100% at checkout or 50% if the timer expires first. Click **New trip** to play again.
+1. Download and install [Unity Hub](https://unity.com/download).
+2. Open Unity Hub and sign in.
+3. Go to the **Installs** section.
+4. Install Unity Editor version **6000.6.4f1**.
 
-**Team** — Sameeksha Reddy Se24ucse030, Rithika Reddy Se24ucse006, Abhijeeth Reddy Se24ucse037, Hari Reddy Se24ucse008 and Samiksha Se24ucse019.
+If this version is unavailable in Unity Hub, download it from the [Unity Download Archive](https://unity.com/releases/editor/archive).
 
-<details>
-<summary>Technical details, product prices and desktop build instructions</summary>
+### Step 2 – Download the Project
 
-## Setup and desktop build
+1. Open the [SHOPORA GitHub Repository](https://github.com/sameeksha-reddy4/SHOPORA).
+2. Click the green **Code** button.
+3. Select **Download ZIP**.
+4. Extract the downloaded ZIP file.
+5. Open the extracted folder and locate the directory containing the following folders:
 
-The project uses Universal Render Pipeline 17.6.0 and Input System 1.20.1. Unity restores both from the included package files. Timer options are 60, 90, 120, 180 and 300 seconds.
+   - Assets
+   - Packages
+   - ProjectSettings
 
-To build a desktop app, install the target platform’s build support in Unity Hub. In **File → Build Profiles → Scene List**, make sure SupermarketMain is enabled at index 0. Select the desktop target and choose **Build And Run**.
+### Step 3 – Open the Project in Unity
 
-## Project map
+1. Open Unity Hub.
+2. Go to **Projects**.
+3. Click **Add → Add project from disk**.
+4. Select the extracted project folder containing Assets, Packages and ProjectSettings.
+5. Open the project using Unity Editor 6000.6.4f1.
+6. Wait for Unity to import all assets and install the required packages.
 
-| Location | Responsibility |
-| --- | --- |
-| [SupermarketMain](Assets/_Project/scenes/SupermarketMain.unity) | Player, camera, GameManager, stock, shelves, signs and counter |
-| [FirstPersonController](Assets/_Project/scripts/player/FirstPersonController.cs) | CharacterController movement, gravity, cursor and camera rotation |
-| [PlayerInteractor](Assets/_Project/scripts/PlayerInteractor.cs) | Camera ray, E input, target validation and prompt |
-| [ProductItem](Assets/_Project/scripts/ProductItem.cs) | Per-object name, price and checkout flag. Hides stock only after a successful purchase |
-| [ShoppingManager](Assets/_Project/scripts/ShoppingManager.cs) | Component on GameManager that owns the session cart, budget, HUD, score and bill |
-| [Materials](Assets/_Project/materials/) | URP materials shared by store geometry and products |
+The first import may take a few minutes. An internet connection is recommended for downloading the required packages.
 
-The camera checks the first collider along an eight-unit ray after player movement. A small aim slip can retain the last hit for up to 1.25 seconds within 12°. E rechecks the visible surface of the prompted item. Blocking geometry and out-of-range targets fail that check.
+### Step 4 – Open the Main Scene
 
-## Runtime scene setup
+In the Unity Project window, navigate to:
 
-GameManager creates the following components when SupermarketMain starts. No manual prefab assignment is required. The eight original templates remain in Edit Mode. Walk around the shelves in Play Mode to see all 108 units.
+    Assets → _Project → scenes → SupermarketMain.unity
 
-- [SupermarketStock](Assets/_Project/scripts/SupermarketStock.cs) creates three units per variety with one active pickup collider each. Template prices override catalog defaults.
-- [ShoppingUI](Assets/_Project/scripts/ShoppingUI.cs) draws setup, HUD, scrollable cart and receipt.
-- [TrolleyView](Assets/_Project/scripts/TrolleyView.cs) creates a shopper with a trolley by checkout and first-person hands on a trolley. The last nine items appear as colored parcels. Tab shows the entire cart.
+Double-click **SupermarketMain.unity**.
 
-| Shelf | West face | East face |
-| --- | --- | --- |
-| ProduceShelf_1 | Apple ₹55, Banana Bunch ₹40, Tomato Pack ₹65 | Pear ₹48, Peach ₹70, Plum ₹52 |
-| ProduceShelf_2 | Orange ₹35, Green Apple ₹60, Lemon ₹25 | Lime ₹20, Grapefruit ₹75, Kiwi ₹65 |
-| DairyShelf_1 | Yogurt Cup ₹45, Cheese Block ₹180, Milk Carton ₹80 | Greek Yogurt ₹85, Paneer ₹140, Oat Milk ₹155 |
-| DairyShelf_2 | Butter ₹90, Strawberry Curd ₹50, Chocolate Milk ₹75 | Tofu ₹100, Mango Curd ₹58, Buttermilk ₹38 |
-| GroceryShelf_1 | Rice Bag ₹250, Cooking Oil ₹320, Oats ₹120 | Wheat Flour ₹210, Olive Oil ₹450, Muesli ₹195 |
-| GroceryShelf_2 | Pasta ₹95, Corn Flakes ₹150, Baked Beans ₹85 | Red Lentils ₹115, Tea ₹160, Sweet Corn ₹92 |
+All required scripts, GameObjects and materials are already configured in the project.
 
-### Signs and counter
+### Step 5 – Run the Game
 
-The four root-level 3D TextMeshPro signs use centered alignment, font size 6, unit scale and a 5.6 × 1 rectangle. Their readable faces point toward the aisle near (−3.5, 3.5) in X/Z. Adjust text size with **Font Size**, then adjust the rectangle if needed.
+1. Click the **Play** button at the top of the Unity Editor.
+2. Open the Game tab.
+3. Select your preferred shopping budget.
+4. Select a time limit.
+5. Click **Start shopping**.
 
-CheckoutCounter sits at (−9.5, 0.99, 2) with a Box Collider, Mat_Tan and **Is Checkout Counter** enabled. Aim at the counter body below its sign. The six shelves use Mat_Shelf and the floor uses Mat_Floor.
+The supermarket is now ready to explore.
 
-</details>
+**Note:** Only a few products may appear in the Scene view before entering Play Mode. The remaining products, shopping trolley and character are generated automatically when the game starts.
+
+## Game Controls
+
+| Key | Action |
+|---|---|
+| W, A, S, D | Move around the supermarket |
+| Mouse | Look around |
+| Arrow Keys | Alternative camera controls |
+| E | Add a product to the cart |
+| Tab | Open or close the shopping cart |
+| Backspace | Remove the last added product |
+| Return Button | Remove a selected product from the cart |
+| E at Checkout Counter | Complete checkout |
+| Esc | Toggle mouse cursor lock |
+
+## How to Play
+
+1. Choose a budget between ₹1,000 and ₹3,000.
+2. Select a timer duration of 60, 90, 120, 180 or 300 seconds.
+3. Explore the different sections of the supermarket.
+4. Aim at a product and press **E** to add it to the cart.
+5. Monitor the remaining budget and time displayed on the screen.
+6. Press **Tab** to review the cart and return unwanted products.
+7. Reach the checkout counter before the timer ends.
+8. Aim at the counter and press **E** to generate the final bill.
+9. View the score and select **New trip** to play again.
+
+## Budget and Scoring System
+
+The player cannot purchase products that exceed the selected budget. Returning a product restores its price to the available balance.
+
+The final score is calculated based on the percentage of the selected budget used.
+
+**Score = (Total Amount Spent / Selected Budget) × 100**
+
+For example:
+
+| Description | Amount |
+|---|---|
+| Selected Budget | ₹1,000 |
+| Total Amount Spent | ₹995 |
+| Remaining Budget | ₹5 |
+| Final Score | 99.5% |
+
+If the timer runs out before checkout, the player receives half of the calculated score.
+
+Spending the entire budget does not automatically complete the game. The player must reach the checkout counter and press E before the timer expires to receive full credit.
+
+## Project Structure
+
+    SHOPORA/
+    ├── Assets/
+    │   └── _Project/
+    │       ├── scenes/
+    │       │   └── SupermarketMain.unity
+    │       ├── scripts/
+    │       └── materials/
+    ├── Packages/
+    ├── ProjectSettings/
+    ├── .gitignore
+    └── README.md
+
+## Main Scripts
+
+All gameplay scripts are available in the [scripts folder](Assets/_Project/scripts/).
+
+| Script | Attached To | Function |
+|---|---|---|
+| FirstPersonController.cs | Player | Controls player movement and camera rotation |
+| PlayerInteractor.cs | Main Camera | Detects products and checkout interactions using raycasting |
+| ProductItem.cs | Products and CheckoutCounter | Stores product details and handles interactions |
+| ShoppingManager.cs | GameManager | Manages the budget, cart, timer, billing and score |
+| SupermarketStock.cs | GameManager (Runtime) | Generates and arranges products on shelves |
+| ShoppingUI.cs | GameManager (Runtime) | Displays the setup screen, shopping cart, timer and final bill |
+| TrolleyView.cs | GameManager (Runtime) | Creates the shopper, trolley and product collection animations |
+
+The runtime components are added automatically by ShoppingManager. No manual script attachment is required when opening the downloaded project.
+
+## Packages and Assets
+
+The following Unity packages were used during development:
+
+- [Universal Render Pipeline – 17.6.0](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.6/manual/index.html)
+- [Unity Input System – 1.20.1](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/index.html)
+- [Unity UI and TextMeshPro – 2.6.0](https://docs.unity3d.com/Packages/com.unity.ugui@2.6/manual/index.html)
+
+The required package dependencies are included in the [manifest.json](Packages/manifest.json) file.
+
+We created the supermarket environment using Unity's built-in 3D objects, materials and C# scripts.
+
+## Testing the Project
+
+The following steps can be used to verify the main features of the game.
+
+| Test | Expected Result |
+|---|---|
+| Start with a budget of ₹1,000 | Available balance displays ₹1,000 |
+| Purchase a Milk Carton for ₹80 | Remaining balance becomes ₹920 |
+| Remove the Milk Carton | Balance returns to ₹1,000 |
+| Attempt to exceed the budget | The purchase is rejected |
+| Add multiple products | Cart and total amount update correctly |
+| Complete checkout before time runs out | Final bill and calculated score are displayed |
+| Allow the timer to expire | Half of the calculated score is awarded |
+| Select New trip | A new shopping session begins |
+
+## Troubleshooting
+
+**Products are missing from the shelves**
+
+Enter Play Mode. The complete product catalogue is generated when the game starts.
+
+**Keyboard or mouse controls are not responding**
+
+Click inside the Game window. If the issue continues, check:
+
+    Edit → Project Settings → Player → Other Settings → Configuration
+    → Active Input Handling → Input System Package (New)
+
+Restart Unity if prompted.
+
+**The wrong scene opens**
+
+Manually open `Assets/_Project/scenes/SupermarketMain.unity`.
+
+**Unity is taking time to open the project**
+
+Allow Unity to complete the initial asset import and package installation. Folders such as Library and Temp are automatically generated by Unity and are excluded from this repository.
+
+## Team Members
+
+- Sameeksha Reddy
+- Rithika Reddy
+- Abhijeeth Reddy
+- Hari Reddy
+- Samiksha
+
+**Mahindra University**  
+Department of Computer Science and Engineering
+
+## Conclusion
+
+Through SHOPORA, we learned how to create a 3D environment, implement first-person controls, use raycasting for object interaction and manage gameplay using C# scripts.
+
+One of the main challenges we faced was making sure that products could be selected correctly and that the shopping cart, budget and timer worked together. Developing this project helped us understand how different components in Unity can be combined to create a complete interactive application.
