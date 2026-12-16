@@ -30,8 +30,6 @@ Your score is the percentage of your budget spent. Purchases over budget are blo
 
 **Press E at the checkout counter before time runs out**, even if you’ve spent your entire budget. Spending ₹2,000 out of ₹2,000 earns 100% at checkout or 50% if the timer expires first. Click **New trip** to play again.
 
-[Project report and recreation guide](docs/REPORT.md) · [Demo and test checklist](docs/DEMO.md) · [Explainer outline](docs/EXPLAINER.md)
-
 **Team** — Sameeksha Reddy Se24ucse030, Rithika Reddy Se24ucse006, Abhijeeth Reddy Se24ucse037, Hari Reddy Se24ucse008 and Samiksha Se24ucse019.
 
 <details>
