@@ -75,13 +75,6 @@ GameManager creates the following components when SupermarketMain starts. No man
 
 The four root-level 3D TextMeshPro signs use centered alignment, font size 6, unit scale and a 5.6 × 1 rectangle. Their readable faces point toward the aisle near (−3.5, 3.5) in X/Z. Adjust text size with **Font Size**, then adjust the rectangle if needed.
 
-| Sign | World position | Y rotation |
-| --- | --- | ---: |
-| FRUITS & VEG | −9.5, 3.5, 8 | −53.13° |
-| DAIRY | 2.5, 3.5, 8 | 53.13° |
-| GROCERIES | 2.5, 3.5, 0 | 120.26° |
-| CHECKOUT | −9.5, 2.65, 2 | −104.04° |
-
 CheckoutCounter sits at (−9.5, 0.99, 2) with a Box Collider, Mat_Tan and **Is Checkout Counter** enabled. Aim at the counter body below its sign. The six shelves use Mat_Shelf and the floor uses Mat_Floor.
 
 </details>
