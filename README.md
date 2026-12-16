@@ -220,10 +220,7 @@ Allow Unity to complete the initial asset import and package installation. Folde
 - Rithika Reddy
 - Abhijeeth Reddy
 - Hari Reddy
-- Samiksha
-
-**Mahindra University**  
-Department of Computer Science and Engineering
+- Samiksha Katlakuntla
 
 ## Conclusion
 
